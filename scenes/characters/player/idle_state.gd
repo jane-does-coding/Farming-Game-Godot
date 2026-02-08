@@ -10,16 +10,7 @@ func _on_process(_delta : float) -> void:
 
 
 func _on_physics_process(_delta : float) -> void:
-	if Input.is_action_pressed("walk_left"):
-		direction = Vector2.LEFT
-	elif Input.is_action_pressed("walk_right"):
-		direction = Vector2.RIGHT
-	elif Input.is_action_pressed("walk_up"):
-		direction = Vector2.UP
-	elif Input.is_action_pressed("walk_down"):
-		direction = Vector2.DOWN
-	else:
-		direction = Vector2.ZERO
+	direction = GameInputEvents.movement_input()
 		
 	if direction == Vector2.UP:
 		animated_sprite_2d.play("idle_back")
